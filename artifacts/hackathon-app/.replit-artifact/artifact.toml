@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SRM KTR Hackathon Registration"
+version = "1.0.0"
+id = "artifacts/hackathon-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18258
+
+[services.development]
+run = "pnpm --filter @workspace/hackathon-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hackathon-app", "run", "build" ]
+publicDir = "artifacts/hackathon-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18258"
+BASE_PATH = "/"

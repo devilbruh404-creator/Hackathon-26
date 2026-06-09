@@ -1,0 +1,404 @@
+# SRM KTR Hackathon Registration App - Complete Build Prompt for Replit
+
+You are building a production-ready hackathon registration and management platform for SRM Kattankulathur (KTR) College. Create a full-stack application with a beautiful, responsive UI that handles team registration, participant management, real-time dashboards, and admin controls.
+
+## Tech Stack
+- **Frontend**: React.js with TypeScript (Vite) - responsive, mobile-first design
+- **Backend**: Node.js/Express.js - RESTful API with async/await
+- **Database**: MongoDB with Mongoose ODM - cloud Atlas connection
+- **Authentication**: JWT tokens with bcrypt hashing
+- **Styling**: Tailwind CSS with SRM branding (Blue: #003D7A, Gold: #FFB81C)
+- **Payments**: Razorpay integration for registration fees
+- **Real-time**: WebSocket or polling for live updates
+- **Deployment**: Docker containerized for Replit
+
+## Core Features - Priority Order
+
+### 1. PUBLIC LANDING PAGE (Hero + Info)
+- Prominent hackathon title, dates, venue, and prize pool
+- Countdown timer to event start
+- SRM KTR branding and college logo
+- Quick navigation: Register | FAQs | Schedule | Sponsors
+- Event highlights (tracks, themes, requirements)
+- Call-to-action button prominently displayed
+- Mobile responsive, fast loading (<2s on 4G)
+
+### 2. REGISTRATION FORM (Multi-Step)
+**Step 1: Personal Information**
+- Full Name (required)
+- Email (required, validated against duplicates)
+- Phone (10-digit Indian format)
+- SRM Register Number (optional, for validation)
+- Department (dropdown: CS, IT, EC, Mechanical, Civil, Others)
+- Year of Study (1st, 2nd, 3rd, 4th, Alumni)
+
+**Step 2: Team Details**
+- Team Name (unique, required)
+- Team Size selector (1-4 members)
+- Add team members by email (invitations sent)
+- Track selection (Web Dev, Mobile App, AI/ML, IoT, Blockchain, Open Innovation)
+
+**Step 3: Additional Info**
+- Experience Level (Beginner, Intermediate, Advanced)
+- Previous hackathon experience (Yes/No)
+- Dietary restrictions (checkbox list)
+- T-shirt size (XS, S, M, L, XL, XXL)
+- Code of conduct acceptance (checkbox)
+- Terms & conditions acceptance (checkbox)
+
+**Step 4: Payment**
+- Display registration fee (₹0 for SRM students, ₹500 external)
+- Razorpay payment integration
+- Order confirmation with unique Registration ID format: SRM-2024-XXXXX
+- QR code generation for entry (automatically created after payment)
+
+**Form Features**:
+- Progress indicator showing step number
+- Form validation with clear error messages
+- Input field focusing and keyboard navigation
+- Email verification OTP (optional for security)
+- Duplicate check on registration submission
+
+### 3. REGISTRATION CONFIRMATION PAGE
+- Success message with checkmark animation
+- Unique Registration ID (copyable)
+- QR code display (scannable for offline entry)
+- Event details: date, time, venue, contact
+- Team member list with roles
+- Download confirmation as PDF option
+- "Add to Calendar" button (Google/Outlook)
+- Email confirmation sent automatically
+
+### 4. PARTICIPANT DASHBOARD (After Registration)
+- Registration status badge (Pending, Confirmed, Checked-in)
+- Team details and member management
+- Event timeline/schedule
+- Leaderboard access (if during/after event)
+- Important announcements and updates
+- Download resources and rules
+- Feedback form link
+
+### 5. ADMIN DASHBOARD (Login Required)
+**Overview Section**:
+- Total registrations with live update
+- Confirmed count, checked-in count
+- Payment revenue tracking
+- Distribution charts (by department, year, track, college)
+- Peak check-in hours analytics
+
+**Registration Management**:
+- Table of all registrations with sorting/filtering
+- Filters: team name, participant name, email, status, track, college, payment status
+- Bulk actions: Approve, Reject, Export to CSV
+- Individual registration detail view
+- Manual registration creation for walk-ins
+- Search with autocomplete
+- Pagination (20/50/100 per page)
+
+**Participant Management**:
+- List view with status tracking
+- Edit participant details (admin override)
+- Resend confirmation emails
+- Generate missing QR codes
+- Add admin notes per participant
+
+**Team Management**:
+- Team roster with member verification status
+- Team status validation
+- Reassign members between teams
+- Delete team option with confirmation
+
+**Check-in System**:
+- QR code scanner interface (mobile responsive)
+- Manual check-in search (by name, ID, email)
+- Real-time check-in status updates
+- Attendance report by track/department
+- Completion percentage tracker
+
+**Analytics & Reports**:
+- Charts: registration trends, payment status, participation by college
+- Department-wise distribution (pie/bar chart)
+- Custom date range filtering
+- Export reports to CSV/PDF/Excel
+- Real-time dashboard metrics refresh
+
+**Communication**:
+- Announcement creation with scheduling
+- Email all/filtered participants
+- SMS notifications (optional Twilio)
+- Email template management
+- Notification history/delivery status
+
+**Settings**:
+- Event details management (dates, location, fees)
+- Track management (add/edit/delete)
+- College list management (autocomplete data)
+- Manage registration phases (open/close dates)
+- Email template customization
+- Admin account management
+
+## Database Schema
+
+**Users Collection**:
+- _id, email (unique), hashedPassword, fullName, phone, registrationNumber, department, year, role (admin/participant), createdAt, updatedAt
+
+**Registrations Collection**:
+- _id, registrationId (unique), userId, teamId, personalInfo {fullName, email, phone, registrationNumber, department, year}, teamInfo {teamName, size, members[], track}, paymentInfo {amount, status, transactionId}, status (pending/confirmed/checked_in), checkin {status, timestamp}, createdAt, updatedAt
+
+**Teams Collection**:
+- _id, teamName (unique), createdBy, members [{userId, name, email, status}], track, size, hackathoId, status, createdAt
+
+**Payments Collection**:
+- _id, registrationId, amount, currency, status, razorpayOrderId, razorpayPaymentId, email, phone, createdAt
+
+**Announcements Collection**:
+- _id, title, content, createdBy (admin), sentAt, scheduledFor, recipientFilter {}, status, createdAt
+
+**CheckIn Collection**:
+- _id, registrationId, timestamp, checkedInBy (admin), checkedInAt
+
+**AdminLogs Collection**:
+- _id, adminId, action, details, timestamp, ipAddress
+
+## API Endpoints (RESTful)
+
+**Authentication**:
+- POST /api/auth/register - Register new user
+- POST /api/auth/login - User login
+- POST /api/auth/verify-email - Email verification
+- POST /api/auth/logout - User logout
+- POST /api/auth/refresh - Refresh JWT token
+
+**Registrations**:
+- POST /api/registrations - Create new registration
+- GET /api/registrations/:id - Get registration details
+- PUT /api/registrations/:id - Update registration
+- GET /api/registrations - List all (with filters, pagination)
+- DELETE /api/registrations/:id - Delete registration
+
+**Admin**:
+- GET /api/admin/registrations - All registrations with filters
+- PUT /api/admin/registrations/:id/approve - Approve registration
+- PUT /api/admin/registrations/:id/reject - Reject registration
+- POST /api/admin/bulk-approve - Bulk approve registrations
+- GET /api/admin/analytics/stats - Dashboard stats
+- GET /api/admin/analytics/charts - Chart data
+- POST /api/admin/announcements - Create announcement
+- POST /api/admin/export - Export data to CSV/Excel
+
+**Check-in**:
+- POST /api/checkin/scan - QR code scan check-in
+- POST /api/checkin/manual - Manual check-in
+- GET /api/checkin/report - Check-in statistics
+
+**Payments**:
+- POST /api/payments/verify - Webhook for payment verification
+- GET /api/payments/:orderId - Get payment status
+
+**Teams**:
+- GET /api/teams/:teamId - Get team details
+- PUT /api/teams/:teamId - Update team
+
+## UI/UX Requirements
+
+**Color Scheme**:
+- Primary: SRM Blue (#003D7A)
+- Accent: Gold (#FFB81C)
+- Status Green: #4CAF50
+- Status Orange: #FF9800
+- Status Red: #F44336
+- Neutral backgrounds and borders from Tailwind gray scale
+
+**Typography**:
+- Sans-serif font (Inter or Poppins)
+- Headings: Bold, clear hierarchy
+- Body text: 14-16px, readable line-height
+- Form labels: Muted gray
+
+**Components**:
+- Cards with 0.5px subtle borders
+- Buttons with hover states and disabled states
+- Form inputs with validation feedback
+- Progress indicators for multi-step forms
+- Status badges (success, pending, warning)
+- Toast notifications for actions
+- Loading spinners and skeleton screens
+- Empty states with helpful messages
+- Modals for confirmations
+
+**Responsive Design**:
+- Mobile-first approach (320px+)
+- Tablet optimizations (768px+)
+- Desktop layouts (1024px+)
+- Touch-friendly buttons (44px+ minimum)
+- Hamburger menu for mobile navigation
+- Collapsible sections on mobile
+
+## Security Requirements
+
+- Password hashing with bcrypt (rounds: 10)
+- JWT tokens with 24-hour expiry
+- Refresh token rotation
+- HTTPS enforcement
+- CORS configuration (frontend domain only)
+- Rate limiting on registration endpoint (10 requests/minute per IP)
+- Input validation and sanitization
+- SQL injection prevention (Mongoose handles this)
+- XSS protection in form inputs
+- CSRF tokens for state-changing requests
+- Sensitive data not exposed in logs
+- Admin session timeout (15 minutes)
+- Activity audit logs for all admin actions
+
+## File Structure
+
+```
+hackathon-app/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Landing.jsx
+│   │   │   ├── RegistrationForm.jsx
+│   │   │   ├── ConfirmationPage.jsx
+│   │   │   ├── ParticipantDashboard.jsx
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── CheckinScanner.jsx
+│   │   │   ├── QRCodeDisplay.jsx
+│   │   │   └── Navbar.jsx
+│   │   ├── pages/
+│   │   ├── hooks/ (useAuth, useRegistration, useApi)
+│   │   ├── context/ (AuthContext)
+│   │   ├── services/ (api.js, auth.js, payment.js)
+│   │   ├── App.jsx
+│   │   └── index.css (Tailwind imports)
+│   ├── index.html
+│   └── vite.config.js
+├── backend/
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── registrations.js
+│   │   ├── admin.js
+│   │   ├── checkin.js
+│   │   └── payments.js
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Registration.js
+│   │   ├── Team.js
+│   │   ├── Payment.js
+│   │   ├── Announcement.js
+│   │   └── AdminLog.js
+│   ├── middleware/
+│   │   ├── auth.js (JWT verification)
+│   │   ├── adminAuth.js (Admin role check)
+│   │   └── errorHandler.js
+│   ├── controllers/ (business logic for each route)
+│   ├── config/
+│   │   └── database.js (MongoDB connection)
+│   ├── utils/
+│   │   ├── qrGenerator.js
+│   │   ├── emailService.js
+│   │   ├── paymentService.js
+│   │   └── validators.js
+│   ├── server.js (Entry point)
+│   └── .env.example
+├── docker-compose.yml
+├── Dockerfile
+└── README.md
+```
+
+## Setup Instructions for Replit
+
+1. **Create new Replit project**: Node.js template
+2. **Install backend dependencies**:
+   ```bash
+   npm install express mongoose cors dotenv bcryptjs jsonwebtoken axios qrcode razorpay nodemailer
+   npm install --save-dev nodemon
+   ```
+3. **Create frontend in subdirectory**:
+   ```bash
+   npm create vite@latest frontend -- --template react
+   cd frontend && npm install axios react-router-dom
+   ```
+4. **Set environment variables in Replit Secrets**:
+   - MONGODB_URI
+   - JWT_SECRET
+   - RAZORPAY_KEY_ID
+   - RAZORPAY_KEY_SECRET
+   - SENDGRID_API_KEY
+   - EMAIL_FROM
+5. **Run both servers**:
+   - Backend: `npm run dev` (port 5000)
+   - Frontend: `cd frontend && npm run dev` (port 5173)
+
+## Additional Features
+
+**Email System**:
+- Welcome email with verification link
+- Registration confirmation with QR code attachment
+- Payment receipt
+- Check-in reminder 24 hours before event
+- Post-event feedback request
+- Announcement digest
+
+**QR Code System**:
+- Unique QR per registration
+- Encodes: registration ID, participant name, team name
+- Offline scannable (no internet required)
+- Auto-generated after payment confirmation
+
+**Payment Handling**:
+- Razorpay test/production modes
+- Payment status webhook
+- Automatic confirmation on successful payment
+- Invoice generation and download
+- Refund capability
+
+**Analytics**:
+- Registration growth over time
+- Demographics breakdown
+- Payment success rate
+- Check-in completion rate
+- Real-time dashboard updates
+
+## Testing Checklist
+
+- [ ] Registration flow end-to-end (all 4 steps)
+- [ ] Email confirmations sent and received
+- [ ] QR code generation and scanning
+- [ ] Payment processing (Razorpay test mode)
+- [ ] Admin dashboard filters and exports
+- [ ] Check-in system with mobile view
+- [ ] Mobile responsiveness on all pages
+- [ ] Form validation with edge cases
+- [ ] Authentication token refresh
+- [ ] Error handling for network failures
+- [ ] Performance: page load <2s
+- [ ] Security: no sensitive data in logs
+
+## Success Criteria
+
+✅ Registration completion rate >95%
+✅ Page load time <2 seconds
+✅ Fully responsive on mobile/tablet/desktop
+✅ Zero payment processing failures
+✅ 100% QR code scan accuracy
+✅ Admin tasks completable in <30 seconds
+✅ Real-time dashboard updates
+✅ Email delivery rate >99%
+
+## Important Notes
+
+- Use MongoDB Atlas free tier for database
+- Implement proper error boundaries in React
+- Add loading states for all async operations
+- Use environment variables for all sensitive data
+- Test payment gateway thoroughly in sandbox
+- Implement rate limiting to prevent abuse
+- Add comprehensive logging for debugging
+- Create helpful error messages for users
+- Follow REST API best practices
+- Use meaningful commit messages in Git
+
+---
+
+**This prompt is ready to copy-paste into Replit's AI assistant. It will generate a complete, production-ready hackathon registration platform.**
