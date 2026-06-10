@@ -130,7 +130,7 @@ export default function Register() {
             style={{ background: "linear-gradient(135deg, #003D7A, #0066cc)", border: "1px solid rgba(255,184,28,0.4)" }}>
             S
           </div>
-          <span className="font-bold text-lg tracking-tight" style={{ color: "#FFB81C" }}>SRM Hackathon '25</span>
+          <span className="font-bold text-lg tracking-tight" style={{ color: "#FFB81C" }}>SRM Hackathon '26</span>
         </button>
         <button onClick={() => setLocation("/dashboard")}
           className="text-sm font-medium px-4 py-2 rounded-lg"
@@ -158,7 +158,7 @@ export default function Register() {
               }}>
                 Register Your Team
               </h1>
-              <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>SRM KTR Hackathon 2025 — March 15–16</p>
+              <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>SRM KTR Hackathon 2026 — March 15–16</p>
             </div>
           )}
 

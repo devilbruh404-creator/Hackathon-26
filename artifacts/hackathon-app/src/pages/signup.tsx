@@ -89,7 +89,7 @@ export default function Signup() {
           style={{ background: "linear-gradient(135deg, #003D7A, #0066cc)", border: "1px solid rgba(255,184,28,0.4)" }}>
           S
         </div>
-        <span className="font-bold text-lg tracking-tight" style={{ color: "#FFB81C" }}>SRM Hackathon '25</span>
+        <span className="font-bold text-lg tracking-tight" style={{ color: "#FFB81C" }}>SRM Hackathon '26</span>
       </button>
 
       {/* Card */}
@@ -105,7 +105,7 @@ export default function Signup() {
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
             letterSpacing: "-0.02em",
           }}>Create Account</h2>
-          <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>Join SRM KTR Hackathon 2025</p>
+          <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>Join SRM KTR Hackathon 2026</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

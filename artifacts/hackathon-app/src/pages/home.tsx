@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useGetEventInfo } from "@workspace/api-client-react";
 
-const EVENT_DATE = new Date("2025-03-15T09:00:00+05:30");
+const EVENT_DATE = new Date("2026-03-15T09:00:00+05:30");
 
 function Countdown() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -125,7 +125,7 @@ export default function Home() {
             style={{ background: "linear-gradient(135deg, #003D7A, #0066cc)", border: "1px solid rgba(255,184,28,0.4)" }}>
             S
           </div>
-          <span className="font-bold text-lg tracking-tight" style={{ color: "#FFB81C" }}>SRM Hackathon '25</span>
+          <span className="font-bold text-lg tracking-tight" style={{ color: "#FFB81C" }}>SRM Hackathon '26</span>
         </div>
         <nav className="flex items-center gap-2">
           <button
@@ -159,7 +159,7 @@ export default function Home() {
             color: "#FFB81C",
           }}>
           <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-          {eventInfo?.registrationOpen ? "Registrations Open" : "Coming Soon"} — {eventInfo?.date ?? "March 15–16, 2025"}
+          {eventInfo?.registrationOpen ? "Registrations Open" : "Coming Soon"} — {eventInfo?.date ?? "March 15–16, 2026"}
         </div>
 
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight mb-6 max-w-4xl"
@@ -263,7 +263,7 @@ export default function Home() {
       {/* Footer strip */}
       <footer className="relative z-10 py-5 text-center text-xs"
         style={{ borderTop: "1px solid rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.25)" }}>
-        SRM Institute of Science and Technology, Kattankulathur &mdash; Hackathon 2025
+        SRM Institute of Science and Technology, Kattankulathur &mdash; Hackathon 2026
       </footer>
     </div>
   );
